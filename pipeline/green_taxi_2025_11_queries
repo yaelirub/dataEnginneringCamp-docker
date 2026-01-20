@@ -1,0 +1,24 @@
+SELECT COUNT(*) AS short_trip_count
+FROM green_taxi_2025_11
+WHERE lpep_pickup_datetime >= '2025-11-01'
+  AND lpep_pickup_datetime < '2025-12-01'
+  AND trip_distance <= 1;
+
+SELECT 
+  DATE(lpep_pickup_datetime) AS pickup_date,
+  trip_distance
+FROM green_taxi_2025_11
+WHERE trip_distance < 100
+ORDER BY trip_distance DESC
+LIMIT 1;
+
+SELECT 
+  z."Zone" AS pickup_zone,
+  SUM(g.total_amount) AS total_amount
+FROM green_taxi_2025_11 g
+JOIN taxi_zone_lookup z
+  ON g."PULocationID" = z."LocationID"
+WHERE DATE(g.lpep_pickup_datetime) = '2025-11-18'
+GROUP BY pickup_zone
+ORDER BY total_amount DESC
+LIMIT 1;
